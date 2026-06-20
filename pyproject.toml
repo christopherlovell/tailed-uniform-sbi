@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tailed-uniform-sbi"
+version = "0.1.0"
+description = "Tailed-uniform priors and sampling for simulation-based inference, with a dependency-free numpy backend."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "numpy",
+    "scipy",
+]
+
+# Full simulation-based-inference stack. The numpy backend (toolbox.numpy_backend)
+# does NOT need any of these. ltu-ili and symbolic_pofk are not on PyPI and must
+# be installed from git, as documented in the README:
+#   pip install "ltu-ili[pytorch] @ git+https://github.com/maho3/ltu-ili.git"
+#   pip install "symbolic_pofk @ git+https://github.com/DeaglanBartlett/symbolic_pofk.git"
+[project.optional-dependencies]
+sbi = [
+    "torch",
+    "sbibm",
+    "emcee",
+    "optuna",
+]
+
+[tool.setuptools]
+packages = ["toolbox"]
